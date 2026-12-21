@@ -162,6 +162,16 @@
     font-weight: 700;
     color: #FFFFFF;
   }
+  .hero-cta {
+    margin-top: 14px;
+    width: 100%;
+    min-height: 48px;
+    background: #FFFFFF;
+    color: #111214;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgb(0 0 0 / .25);
+  }
 
   /* Segmented Nav */
   .nav {
@@ -519,6 +529,7 @@
         <div class="stat-val" id="stat-credit">3 C</div>
       </div>
     </div>
+    <a class="btn hero-cta" id="cta-hero" data-task-form data-i18n="ctaHero" href="https://docs.google.com/forms/d/e/1FAIpQLSc4jQaMj8TuAUJyBPiSolji8VvbMXDQqpOrPX0E1rO4NCCqxA/viewform" target="_blank" rel="noopener noreferrer">지금 바로 작업 의뢰하기 · 첫 퀘스트 신청</a>
   </section>
 
   <nav class="nav" role="tablist">
@@ -598,18 +609,22 @@
   <!-- TAB 3: LEDGER -->
   <section id="tab-ledger" class="hidden">
     <div id="ledger-list" class="grid"></div>
+    <div class="card" style="margin-top:12px;gap:10px;">
+      <div>
+        <div style="font-size:15px;font-weight:700;" data-i18n="ctaLedgerTitle">시뮬레이션은 여기까지 — 이제 실제로 의뢰해 보세요</div>
+        <p class="item-desc" style="margin-top:4px;" data-i18n="ctaLedgerDesc">체험한 조건을 그대로 첫 유료 매칭(베타 퀘스트)으로 접수할 수 있어요. 초기 참여자는 30일 수수료 0%.</p>
+      </div>
+      <a class="btn btn-key btn-full" id="cta-ledger" data-task-form data-i18n="ctaLedger" href="https://docs.google.com/forms/d/e/1FAIpQLSc4jQaMj8TuAUJyBPiSolji8VvbMXDQqpOrPX0E1rO4NCCqxA/viewform" target="_blank" rel="noopener noreferrer">지금 바로 작업 의뢰하기 · 첫 퀘스트 신청</a>
+    </div>
   </section>
 
   <div class="footer-link">
     <div class="card" style="text-align:left;gap:10px;">
       <div>
-        <div style="font-size:15px;font-weight:700;" data-i18n="betaTitle">링크마켓 베타 테스터 모집 중</div>
-        <p class="item-desc" style="margin-top:4px;" data-i18n="betaDesc">먼저 써 보고 의견을 들려주실 분을 찾고 있어요. 초기 참여자는 30일 수수료 0%, 품앗이 크레딧으로 무료로 시작할 수 있어요.</p>
+        <div style="font-size:15px;font-weight:700;" data-i18n="ctaCardTitle">실제 작업 의뢰 접수 중</div>
+        <p class="item-desc" style="margin-top:4px;" data-i18n="ctaCardDesc">프로토타입 체험이 끝났다면, 버튼을 눌러 첫 작업을 의뢰해 보세요. 운영자가 조건을 확인해 가장 알맞은 사람·AI와 연결해 드려요.</p>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
-        <a class="btn btn-key" id="beta-ko" href="https://docs.google.com/forms/d/e/1FAIpQLSc4jQaMj8TuAUJyBPiSolji8VvbMXDQqpOrPX0E1rO4NCCqxA/viewform" target="_blank" rel="noopener">베타 신청 (한국어)</a>
-        <a class="btn btn-fill" id="beta-en" href="https://docs.google.com/forms/d/e/1FAIpQLSfe4sfef7Gh6bd6UIAIt5IAC1kYXHnY8Zi-tOARlroXxzmvkg/viewform" target="_blank" rel="noopener">Beta Sign-up (EN)</a>
-      </div>
+      <a class="btn btn-key btn-full" id="cta-footer" data-task-form data-i18n="ctaFooter" href="https://docs.google.com/forms/d/e/1FAIpQLSc4jQaMj8TuAUJyBPiSolji8VvbMXDQqpOrPX0E1rO4NCCqxA/viewform" target="_blank" rel="noopener noreferrer">지금 바로 작업 의뢰하기 · 첫 퀘스트 신청</a>
     </div>
     <p class="price-sub" style="margin:10px 0 0;text-align:center;" data-i18n="footerNote">프로토타입 데모 · 입력한 내용은 이 브라우저에만 저장됩니다.</p>
   </div>
@@ -632,6 +647,11 @@
   const STORAGE_CLOSED_IDS = 'proto_closed_ids_v1';
   const STORAGE_CREDIT = 'proto_my_credit_v1';
   const STORAGE_LANG = 'linkmarket_lang';
+  // 실제 작업 의뢰(첫 퀘스트 신청) 구글폼 — 현재 언어(KR | EN)에 맞는 폼으로 연결
+  const FORM_URLS = {
+    ko: 'https://docs.google.com/forms/d/e/1FAIpQLSc4jQaMj8TuAUJyBPiSolji8VvbMXDQqpOrPX0E1rO4NCCqxA/viewform',
+    en: 'https://docs.google.com/forms/d/e/1FAIpQLSfe4sfef7Gh6bd6UIAIt5IAC1kYXHnY8Zi-tOARlroXxzmvkg/viewform'
+  };
 
   /* ---------- i18n dictionary ---------- */
   const I18N = {
@@ -668,8 +688,13 @@
       fAutoTitle: '조건 일치 시 즉시 자동 체결',
       fAutoSub: '반대 조건이 맞으면 에스크로로 바로 성사',
       fSubmit: '등록하고 실시간 매칭 찾기',
-      betaTitle: '링크마켓 베타 테스터 모집 중',
-      betaDesc: '먼저 써 보고 의견을 들려주실 분을 찾고 있어요. 초기 참여자는 30일 수수료 0%, 품앗이 크레딧으로 무료로 시작할 수 있어요.',
+      ctaHero: '지금 바로 작업 의뢰하기 · 첫 퀘스트 신청',
+      ctaCardTitle: '실제 작업 의뢰 접수 중',
+      ctaCardDesc: '프로토타입 체험이 끝났다면, 버튼을 눌러 첫 작업을 의뢰해 보세요. 운영자가 조건을 확인해 가장 알맞은 사람·AI와 연결해 드려요.',
+      ctaFooter: '지금 바로 작업 의뢰하기 · 첫 퀘스트 신청',
+      ctaLedgerTitle: '시뮬레이션은 여기까지 — 이제 실제로 의뢰해 보세요',
+      ctaLedgerDesc: '체험한 조건을 그대로 첫 유료 매칭(베타 퀘스트)으로 접수할 수 있어요. 초기 참여자는 30일 수수료 0%.',
+      ctaLedger: '지금 바로 작업 의뢰하기 · 첫 퀘스트 신청',
       footerNote: '프로토타입 데모 · 입력한 내용은 이 브라우저에만 저장됩니다.',
       sheetDefaultTitle: '조건 매칭 확인',
       // feed cards
@@ -764,8 +789,13 @@
       fAutoTitle: 'Auto-close instantly when a condition matches',
       fAutoSub: 'Settles in escrow the moment the other side fits',
       fSubmit: 'Post & Find Live Matches',
-      betaTitle: 'LinkMarket is recruiting beta testers',
-      betaDesc: "We're looking for people to try it first and share feedback. Early participants get 0% fees for 30 days and can start free with Beta Credits.",
+      ctaHero: 'Request a Task Now · Submit Beta Quest',
+      ctaCardTitle: 'Now accepting real task requests',
+      ctaCardDesc: 'Finished trying the prototype? Tap the button to submit your first task. Our team reviews your condition and connects you with the best-fit human or AI.',
+      ctaFooter: 'Request a Task Now · Submit Beta Quest',
+      ctaLedgerTitle: 'That’s the end of the simulation — now request it for real',
+      ctaLedgerDesc: 'Submit the condition you just tried as your first paid match (Beta Quest). Early participants get 0% fees for 30 days.',
+      ctaLedger: 'Request a Task Now · Submit Beta Quest',
       footerNote: 'Prototype demo · Everything you enter stays in this browser only.',
       sheetDefaultTitle: 'Match Details',
       tagWant: 'Want',
@@ -1439,9 +1469,12 @@
     document.getElementById('f-amount').placeholder = currencyPlaceholder(formState.currency);
     updateConvertedHint();
 
-    // Beta tester buttons: highlight the form matching the active language
-    document.getElementById('beta-ko').className = 'btn ' + (lang === 'ko' ? 'btn-key' : 'btn-fill');
-    document.getElementById('beta-en').className = 'btn ' + (lang === 'en' ? 'btn-key' : 'btn-fill');
+    // Task request CTAs: open the Google Form matching the active language in a new tab
+    document.querySelectorAll('a[data-task-form]').forEach(a => {
+      a.href = FORM_URLS[lang];
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    });
 
     renderStats();
     renderFeed();
